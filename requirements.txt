@@ -1,0 +1,44 @@
+# Core parsing
+tree-sitter==0.24.0
+tree-sitter-python==0.24.1
+
+# File watching
+watchdog==6.0.0
+
+# Local storage
+duckdb==1.2.1
+
+# HuggingFace (LLMs + embeddings)
+huggingface_hub==0.29.3
+sentence-transformers==3.4.1
+transformers==4.49.0
+torch==2.6.0
+
+# Vector store
+qdrant-client==1.13.3
+
+# Graph store
+falkordb==2.0.0
+
+# Message queue
+nats-py==2.9.0
+
+# Agent framework
+langgraph==0.3.18
+langchain-core==0.3.47
+langchain-community==0.3.20
+
+# Environment & config
+python-dotenv==1.0.1
+
+# Terminal UX
+rich==13.9.4
+
+# Testing
+pytest==8.3.5
+pytest-asyncio==0.25.3
+
+# Web dashboard
+fastapi==0.115.12
+uvicorn[standard]==0.34.0
+websockets==14.2
