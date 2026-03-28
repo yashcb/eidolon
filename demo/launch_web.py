@@ -22,6 +22,12 @@ import sys
 import time
 from pathlib import Path
 
+if sys.stdout.encoding != 'utf-8':
+    try:
+        sys.stdout.reconfigure(encoding='utf-8')
+    except AttributeError:
+        pass
+
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 
@@ -72,9 +78,11 @@ def seed_data(skip: bool):
 
     print("▸ Seeding demo data…")
     try:
+        env = os.environ.copy()
+        env["PYTHONIOENCODING"] = "utf-8"
         result = subprocess.run(
             [sys.executable, str(ROOT / "demo" / "seed_demo_data.py")],
-            cwd=str(ROOT), capture_output=True, text=True, timeout=120,
+            cwd=str(ROOT), capture_output=True, text=True, timeout=120, env=env
         )
         if result.returncode == 0:
             # Extract last meaningful line

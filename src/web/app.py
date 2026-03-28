@@ -30,6 +30,7 @@ sys.path.insert(0, str(ROOT))
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 import ghost_config as cfg
@@ -37,6 +38,10 @@ from src.web.events import event_hub
 from src.web.hitl_bridge import hitl_bridge
 
 app = FastAPI(title="Eidolon Dashboard", version="1.0")
+
+# Serve CSS + JS from /static
+_STATIC_DIR = Path(__file__).parent / "static"
+app.mount("/static", StaticFiles(directory=str(_STATIC_DIR)), name="static")
 
 # State 
 _pipeline_running = False
@@ -158,6 +163,16 @@ async def restore_bug():
     )
     event_hub.emit("bug_restored", stdout=result.stdout.strip())
     return {"status": "restored", "output": result.stdout.strip()}
+
+
+@app.post("/api/shutdown")
+async def shutdown_server():
+    def kill_trigger():
+        import time
+        time.sleep(0.5)
+        os._exit(0)
+    threading.Thread(target=kill_trigger, daemon=True).start()
+    return {"status": "shutting down"}
 
 
 # Status 
